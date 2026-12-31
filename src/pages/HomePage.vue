@@ -28,6 +28,12 @@ const copy = computed(() =>
         statTemplates: 'គំរូ Templates',
         statSaved: 'CV បានរក្សាទុក',
         statExport: 'ទម្រង់នាំចេញ',
+        stepsTitle: 'របៀបប្រើប្រាស់ ៣ ជំហាន',
+        steps: [
+          { num: '01', title: 'ជ្រើសរើស Template', desc: 'រើសគំរូ A4 ដែលសមនឹងការងាររបស់អ្នក។' },
+          { num: '02', title: 'បំពេញព័ត៌មាន & ភាសា', desc: 'វាយអត្ថបទខ្មែរ ឬអង់គ្លេស ជាមួយ Live Preview។' },
+          { num: '03', title: 'Export PDF ឬ JSON', desc: 'បោះពុម្ពខ្នាត A4 ស្អាត ឬរក្សាទុក Backup។' },
+        ],
         featuresTitle: 'មុខងារសំខាន់ៗ',
         features: [
           {
@@ -59,6 +65,12 @@ const copy = computed(() =>
         statTemplates: 'Templates',
         statSaved: 'Saved Resumes',
         statExport: 'A4 PDF / JSON',
+        stepsTitle: '3 Simple Steps',
+        steps: [
+          { num: '01', title: 'Pick a Template', desc: 'Choose an A4 layout tailored to your role.' },
+          { num: '02', title: 'Customize & Rate', desc: 'Edit Khmer or English copy with live preview.' },
+          { num: '03', title: 'Export & Print', desc: 'Save as crisp A4 PDF or JSON backup.' },
+        ],
         featuresTitle: 'Built for Speed & Craft',
         features: [
           {
@@ -83,19 +95,25 @@ const copy = computed(() =>
 );
 
 const featuredTemplates = [
-  { id: 'golden11', name: 'Golden 11', tag: 'Wave Blue', accent: '#1d4ed8' },
-  { id: 'golden3', name: 'Golden 3', tag: 'Executive', accent: '#0f172a' },
-  { id: 'golden1', name: 'Golden 1', tag: 'Ribbon Teal', accent: '#0d9488' },
+  { id: 'golden11', name: 'Golden 11', tag: 'Wave Blue', accent: '#1d4ed8', soft: '#dbeafe' },
+  { id: 'golden3', name: 'Golden 3', tag: 'Executive', accent: '#0f172a', soft: '#e2e8f0' },
+  { id: 'golden1', name: 'Golden 1', tag: 'Ribbon Teal', accent: '#0d9488', soft: '#ccfbf1' },
 ];
 </script>
 
 <template>
   <section class="home-wrap" :class="{ 'km-ui': isKhmer }">
+    <div class="ambient-glow glow-purple" aria-hidden="true"></div>
+    <div class="ambient-glow glow-teal" aria-hidden="true"></div>
+
     <div class="home-inner">
       <!-- Hero -->
       <div class="hero-grid">
         <div class="hero-copy">
-          <span class="badge-pill">{{ copy.badge }}</span>
+          <span class="badge-pill">
+            <i class="pulse-dot"></i>
+            {{ copy.badge }}
+          </span>
           <h1 class="hero-title">{{ copy.heroTitle }}</h1>
           <p class="hero-sub">{{ copy.heroSub }}</p>
 
@@ -163,6 +181,25 @@ const featuredTemplates = [
         </div>
       </div>
 
+      <!-- Quick 3-Step Workflow -->
+      <div class="section-block">
+        <h2 class="section-title">{{ copy.stepsTitle }}</h2>
+        <div class="steps-grid">
+          <article
+            v-for="(step, idx) in copy.steps"
+            :key="step.num"
+            class="step-card"
+            :style="{ '--delay': `${idx * 70}ms` }"
+          >
+            <span class="step-num">{{ step.num }}</span>
+            <div>
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.desc }}</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
       <!-- Features -->
       <div class="section-block">
         <h2 class="section-title">{{ copy.featuresTitle }}</h2>
@@ -196,7 +233,10 @@ const featuredTemplates = [
             class="tpl-card"
             :style="{ '--delay': `${idx * 70}ms` }"
           >
-            <div class="tpl-banner" :style="{ '--accent': tpl.accent }">
+            <div
+              class="tpl-banner"
+              :style="{ '--accent': tpl.accent, '--soft': tpl.soft }"
+            >
               <span>{{ tpl.tag }}</span>
             </div>
             <div class="tpl-body">
@@ -233,53 +273,109 @@ const featuredTemplates = [
   }
 }
 
+@keyframes pulseDot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.65;
+  }
+}
+
 .home-wrap {
+  position: relative;
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  padding: 32px 24px 68px;
-  color: #f8fafc;
+  overflow-x: hidden;
+  padding: 36px 24px 72px;
+  color: #0f172a;
+  background:
+    radial-gradient(900px circle at 10% -6%, rgba(124, 58, 237, 0.16), transparent 55%),
+    radial-gradient(760px circle at 92% 4%, rgba(20, 184, 166, 0.16), transparent 52%),
+    radial-gradient(640px circle at 50% 100%, rgba(59, 130, 246, 0.12), transparent 60%),
+    linear-gradient(180deg, #f8faff 0%, #f1f5f9 100%);
+}
+
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-purple {
+  width: 340px;
+  height: 340px;
+  top: -80px;
+  left: -80px;
+  background: rgba(139, 92, 246, 0.18);
+}
+
+.glow-teal {
+  width: 320px;
+  height: 320px;
+  top: 60px;
+  right: -90px;
+  background: rgba(45, 212, 191, 0.18);
 }
 
 .home-inner {
+  position: relative;
+  z-index: 1;
   max-width: 1240px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 44px;
+  gap: 48px;
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  gap: 28px;
+  gap: 32px;
   align-items: center;
 }
 
 .badge-pill {
   display: inline-flex;
-  padding: 6px 12px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
   border-radius: 999px;
   font-size: 12px;
-  font-weight: 600;
-  color: #ddd6fe;
-  /* background: rgba(139, 92, 246, 0.18); */
-  border: 1px solid rgba(167, 139, 250, 0.35);
+  font-weight: 700;
+  color: #5b21b6;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(124, 58, 237, 0.24);
+  box-shadow: 0 6px 18px -6px rgba(109, 40, 217, 0.18);
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7c3aed;
+  animation: pulseDot 2s ease-in-out infinite;
 }
 
 .hero-title {
-  margin: 14px 0 12px;
-  font-size: clamp(30px, 4.2vw, 48px);
-  line-height: 1.15;
+  margin: 16px 0 12px;
+  font-size: clamp(32px, 4.4vw, 50px);
+  line-height: 1.14;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+  color: #0f172a;
 }
 
 .hero-sub {
-  margin: 0 0 24px;
-  font-size: 15px;
-  line-height: 1.65;
-  color: #94a3b8;
+  margin: 0 0 26px;
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: #475569;
   max-width: 58ch;
 }
 
@@ -287,42 +383,45 @@ const featuredTemplates = [
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 26px;
+  margin-bottom: 28px;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
   color: #fff;
   border: none;
+  border-radius: 12px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 14px 28px -8px rgba(109, 40, 217, 0.45);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 18px 34px -8px rgba(109, 40, 217, 0.55);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.14);
   border-radius: 12px;
   padding: 12px 20px;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 12px 26px rgba(109, 40, 217, 0.35);
-  transition: transform 0.18s ease, filter 0.18s ease;
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.08);
-}
-
-.btn-secondary {
-  background: rgba(30, 41, 59, 0.85);
-  color: #f8fafc;
-  border: 1px solid rgba(148, 163, 184, 0.28);
-  border-radius: 12px;
-  padding: 12px 18px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.18s ease, border-color 0.18s ease;
+  box-shadow: 0 6px 18px -10px rgba(15, 23, 42, 0.15);
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
 }
 
 .btn-secondary:hover {
   transform: translateY(-2px);
-  border-color: rgba(167, 139, 250, 0.55);
+  border-color: rgba(124, 58, 237, 0.45);
+  background: #ffffff;
 }
 
 .stats-row {
@@ -333,35 +432,40 @@ const featuredTemplates = [
 }
 
 .stat-box {
-  background: rgba(19, 24, 41, 0.85);
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  border-radius: 14px;
-  padding: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
   gap: 3px;
+  box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.12);
 }
 
 .stat-box strong {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 800;
-  color: #fff;
+  color: #5b21b6;
 }
 
 .stat-box span {
   font-size: 12px;
-  color: #94a3b8;
+  font-weight: 600;
+  color: #64748b;
 }
 
 /* Mockup Card */
 .hero-preview-card {
   position: relative;
-  background: rgba(17, 22, 38, 0.92);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(124, 58, 237, 0.18);
+  border-radius: 22px;
   padding: 14px;
   cursor: pointer;
   overflow: hidden;
+  box-shadow: 0 24px 48px -20px rgba(76, 29, 149, 0.22);
   animation: riseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
@@ -371,20 +475,20 @@ const featuredTemplates = [
   position: absolute;
   inset: 0;
   width: 45%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
   opacity: 0;
   pointer-events: none;
 }
 
 .hero-preview-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(167, 139, 250, 0.65);
-  box-shadow: 0 24px 48px rgba(2, 6, 23, 0.65);
+  border-color: rgba(124, 58, 237, 0.45);
+  box-shadow: 0 30px 60px -20px rgba(76, 29, 149, 0.32);
 }
 
 .hero-preview-card:hover::after {
   opacity: 1;
-  animation: sheenSweep 0.8s ease forwards;
+  animation: sheenSweep 0.85s ease forwards;
 }
 
 .preview-topbar {
@@ -399,23 +503,26 @@ const featuredTemplates = [
   height: 9px;
   border-radius: 50%;
 }
-.dot.red { background: #f87171; }
-.dot.yellow { background: #fbbf24; }
-.dot.green { background: #34d399; }
+.dot.red { background: #ef4444; }
+.dot.yellow { background: #f59e0b; }
+.dot.green { background: #10b981; }
 
 .preview-label {
   margin-left: auto;
   font-size: 11px;
-  color: #94a3b8;
+  font-weight: 600;
+  color: #64748b;
 }
 
 .mock-sheet {
   position: relative;
   background: #ffffff;
   color: #0f172a;
-  border-radius: 12px;
-  padding: 16px;
+  border-radius: 14px;
+  padding: 18px;
   overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.14);
 }
 
 .mock-wave {
@@ -522,7 +629,8 @@ const featuredTemplates = [
 .section-title {
   margin: 0 0 16px;
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 800;
+  color: #0f172a;
 }
 
 .section-head-row .section-title {
@@ -532,11 +640,16 @@ const featuredTemplates = [
 .link-btn {
   background: transparent;
   border: none;
-  color: #c4b5fd;
-  font-weight: 600;
+  color: #6d28d9;
+  font-weight: 700;
   cursor: pointer;
 }
 
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+.steps-grid,
 .feature-grid,
 .template-grid {
   display: grid;
@@ -544,72 +657,98 @@ const featuredTemplates = [
   gap: 18px;
 }
 
+.step-card,
 .feature-card,
 .tpl-card {
   position: relative;
-  background: rgba(19, 24, 41, 0.9);
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 18px;
   overflow: hidden;
+  box-shadow: 0 12px 28px -16px rgba(15, 23, 42, 0.14);
   animation: riseIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) both;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
 }
 
-.feature-card {
+.step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
   padding: 20px;
 }
 
+.step-num {
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 800;
+  color: #6d28d9;
+  background: rgba(124, 58, 237, 0.1);
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+
+.feature-card {
+  padding: 22px;
+}
+
+.step-card:hover,
 .feature-card:hover,
 .tpl-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(167, 139, 250, 0.6);
-  box-shadow: 0 18px 36px rgba(2, 6, 23, 0.55);
+  transform: translateY(-5px);
+  border-color: rgba(124, 58, 237, 0.35);
+  box-shadow: 0 20px 38px -16px rgba(76, 29, 149, 0.2);
 }
 
 .feature-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
   display: grid;
   place-items: center;
-  background: rgba(139, 92, 246, 0.2);
-  color: #c4b5fd;
-  font-weight: 700;
-  margin-bottom: 12px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.18), rgba(20, 184, 166, 0.16));
+  color: #5b21b6;
+  font-weight: 800;
+  font-size: 16px;
+  margin-bottom: 14px;
 }
 
+.step-card h3,
 .feature-card h3,
 .tpl-body h3 {
   margin: 0 0 6px;
   font-size: 16px;
+  color: #0f172a;
 }
 
+.step-card p,
 .feature-card p {
   margin: 0;
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.6;
-  color: #94a3b8;
+  color: #475569;
 }
 
 .tpl-banner {
-  height: 92px;
+  height: 98px;
   padding: 14px;
   display: flex;
   align-items: flex-start;
-  background: linear-gradient(135deg, var(--accent), rgba(15, 23, 42, 0.92));
+  background: linear-gradient(135deg, var(--accent), var(--soft));
 }
 
 .tpl-banner span {
   font-size: 11px;
   font-weight: 700;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
+  background: rgba(255, 255, 255, 0.88);
+  color: #0f172a;
 }
 
 .tpl-body {
-  padding: 16px;
+  padding: 16px 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -617,24 +756,27 @@ const featuredTemplates = [
 }
 
 .btn-use {
-  background: #1e253b;
-  color: #f8fafc;
-  border: 1px solid rgba(148, 163, 184, 0.28);
-  border-radius: 9px;
-  padding: 7px 12px;
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 10px;
+  padding: 8px 14px;
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
 .btn-use:hover {
   background: #7c3aed;
   border-color: #7c3aed;
+  color: #ffffff;
 }
 
 /* Khmer Typography */
 .home-wrap.km-ui .hero-title,
 .home-wrap.km-ui .section-title,
+.home-wrap.km-ui .step-card h3,
 .home-wrap.km-ui .feature-card h3,
 .home-wrap.km-ui .tpl-body h3 {
   font-family: 'Khmer OS Muol Light', 'Kantumruy Pro', serif;
@@ -644,6 +786,7 @@ const featuredTemplates = [
 }
 
 .home-wrap.km-ui .hero-sub,
+.home-wrap.km-ui .step-card p,
 .home-wrap.km-ui .feature-card p,
 .home-wrap.km-ui .stat-box span {
   font-family: 'Khmer OS Battambang', 'Kantumruy Pro', sans-serif;
@@ -652,6 +795,7 @@ const featuredTemplates = [
 
 @media (max-width: 980px) {
   .hero-grid,
+  .steps-grid,
   .feature-grid,
   .template-grid {
     grid-template-columns: 1fr;
