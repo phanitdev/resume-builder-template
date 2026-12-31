@@ -1,0 +1,131 @@
+/* Khmer Typography System: Muol Light (12px) for headings, Battambang (12px) for details */
+html[data-lang='km'],
+html[data-lang='km'] body,
+html[data-lang='km'] #app,
+.km-ui,
+.km-font {
+  font-family: 'Khmer OS Battambang', 'Kantumruy Pro', 'Noto Sans Khmer', sans-serif;
+}
+
+/* Function / Editor UI (App.vue) */
+.km-ui,
+.km-ui button,
+.km-ui input,
+.km-ui textarea,
+.km-ui select,
+.km-ui label,
+.km-ui p,
+.km-ui small,
+.km-ui .recent-card strong,
+.km-ui .nav-item {
+  font-family: 'Khmer OS Battambang', 'Kantumruy Pro', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.km-ui .acc-header,
+.km-ui .acc-title,
+.km-ui .rail-label {
+  font-family: 'Khmer OS Muol Light', 'Kantumruy Pro', serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.9;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Resume Templates (CV Sheet) */
+.cv-sheet.km-font,
+.cv-sheet.km-font p,
+.cv-sheet.km-font li,
+.cv-sheet.km-font span,
+.cv-sheet.km-font div,
+.cv-sheet.km-font input {
+  font-family: 'Khmer OS Battambang', 'Kantumruy Pro', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.cv-sheet.km-font h2,
+.cv-sheet.km-font h3,
+.cv-sheet.km-font .band,
+.cv-sheet.km-font .pill-title,
+.cv-sheet.km-font .card-head,
+.cv-sheet.km-font .pill-bar,
+.cv-sheet.km-font .grad-title {
+  font-family: 'Khmer OS Muol Light', 'Kantumruy Pro', serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.95;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media print {
+  .cv-sheet.km-font,
+  .cv-sheet.km-font p,
+  .cv-sheet.km-font li,
+  .cv-sheet.km-font span,
+  .cv-sheet.km-font div {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* Editor (App.vue) - Khmer Muol Light 12px for section headers */
+.km-ui .acc-header,
+.km-ui .acc-title,
+.km-ui .rail-label {
+  font-family: 'Khmer OS Muol Light', 'Kantumruy Pro', serif !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.95 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* Editor (App.vue) - Khmer Battambang 12px for labels, inputs, buttons */
+.km-ui .acc-body label,
+.km-ui .acc-body input,
+.km-ui .acc-body textarea,
+.km-ui .upload-pill,
+.km-ui button,
+.km-ui input,
+.km-ui textarea,
+.km-ui select {
+  font-family: 'Khmer OS Battambang', 'Kantumruy Pro', sans-serif !important;
+  font-size: 12px !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* CV Sheet - Khmer Muol Light 12px for section titles */
+.cv-sheet.km-font h2,
+.cv-sheet.km-font h3,
+.cv-sheet.km-font .band,
+.cv-sheet.km-font .pill-title,
+.cv-sheet.km-font .card-head,
+.cv-sheet.km-font .pill-bar,
+.cv-sheet.km-font .grad-title {
+  font-family: 'Khmer OS Muol Light', 'Kantumruy Pro', serif !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.95 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* CV Sheet - Khmer Battambang 12px for details & paragraphs */
+.cv-sheet.km-font p,
+.cv-sheet.km-font li,
+.cv-sheet.km-font .summary,
+.cv-sheet.km-font .contact,
+.cv-sheet.km-font .entry,
+.cv-sheet.km-font .meta {
+  font-family: 'Khmer OS Battambang', 'Kantumruy Pro', sans-serif !important;
+  font-size: 12px !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
