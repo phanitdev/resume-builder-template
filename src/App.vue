@@ -32,7 +32,7 @@ const t = computed(() => dictionaries[lang.value] || english);
 
 // Prevent duplicate "++ New resume"
 const newResumeLabel = computed(() => {
-  const raw = (t.value.newResume || 'New resume').trim();
+  const raw = (t.value.newResume || 'Create Resume').trim();
   return raw.startsWith('+') ? raw : `+ ${raw}`;
 });
 

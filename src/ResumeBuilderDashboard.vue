@@ -82,7 +82,7 @@ function deleteResume(id) {
         <p>Synced with your account.</p>
       </div>
       <button type="button" class="btn-purple" @click="router.push({ path: '/builder', query: { new: '1' } })">
-        + New resume
+        + Create Resume
       </button>
     </div>
 

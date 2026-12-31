@@ -178,7 +178,7 @@ watch(resumes, saveStorage, { deep: true });
         <p class="dash-sub">Synced with LocalStorage ({{ resumes.length }} saved).</p>
       </div>
       <button type="button" class="btn-primary" @click="createNewResume">
-        + New resume
+        + Create Resume
       </button>
     </div>
 

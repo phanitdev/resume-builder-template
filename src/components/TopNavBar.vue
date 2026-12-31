@@ -34,7 +34,7 @@ const emit = defineEmits(['navigate', 'new-resume', 'sign-out']);
         class="btn-new-resume"
         @click="emit('new-resume')"
       >
-        + New resume
+        + Create Resume
       </button>
 
       <div class="user-chip">

@@ -55,7 +55,7 @@ const copy = computed(() =>
         heroSub:
           'Switch across 11 curated templates (including Golden11), tune skill & language ratings, sync with LocalStorage, and export clean JSON or PDF.',
         ctaDashboard: 'Open Dashboard',
-        ctaNew: '+ New resume',
+        ctaNew: '+ Create Resume',
         statTemplates: 'Templates',
         statSaved: 'Saved Resumes',
         statExport: 'A4 PDF / JSON',

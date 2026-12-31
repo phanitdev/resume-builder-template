@@ -1,5 +1,5 @@
 export const english = {
-  newResume: '+ New resume',
+  newResume: '+ Create Resume',
   myResumes: 'My resumes',
   templates: 'Templates',
   recent: 'RECENT',
