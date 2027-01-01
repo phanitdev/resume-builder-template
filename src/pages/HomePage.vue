@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue';
+import StepsShowcase from '../components/StepsShowcase.vue';
 
 const props = defineProps({
   lang: {
@@ -28,12 +29,6 @@ const copy = computed(() =>
         statTemplates: 'គំរូ Templates',
         statSaved: 'CV បានរក្សាទុក',
         statExport: 'ទម្រង់នាំចេញ',
-        stepsTitle: 'របៀបប្រើប្រាស់ ៣ ជំហាន',
-        steps: [
-          { num: '01', title: 'ជ្រើសរើស Template', desc: 'រើសគំរូ A4 ដែលសមនឹងការងាររបស់អ្នក។' },
-          { num: '02', title: 'បំពេញព័ត៌មាន & ភាសា', desc: 'វាយអត្ថបទខ្មែរ ឬអង់គ្លេស ជាមួយ Live Preview។' },
-          { num: '03', title: 'Export PDF ឬ JSON', desc: 'បោះពុម្ពខ្នាត A4 ស្អាត ឬរក្សាទុក Backup។' },
-        ],
         featuresTitle: 'មុខងារសំខាន់ៗ',
         features: [
           {
@@ -65,12 +60,6 @@ const copy = computed(() =>
         statTemplates: 'Templates',
         statSaved: 'Saved Resumes',
         statExport: 'A4 PDF / JSON',
-        stepsTitle: '3 Simple Steps',
-        steps: [
-          { num: '01', title: 'Pick a Template', desc: 'Choose an A4 layout tailored to your role.' },
-          { num: '02', title: 'Customize & Rate', desc: 'Edit Khmer or English copy with live preview.' },
-          { num: '03', title: 'Export & Print', desc: 'Save as crisp A4 PDF or JSON backup.' },
-        ],
         featuresTitle: 'Built for Speed & Craft',
         features: [
           {
@@ -181,23 +170,13 @@ const featuredTemplates = [
         </div>
       </div>
 
-      <!-- Quick 3-Step Workflow -->
+      <!-- Quick 3-Step Interactive Showcase -->
       <div class="section-block">
-        <h2 class="section-title">{{ copy.stepsTitle }}</h2>
-        <div class="steps-grid">
-          <article
-            v-for="(step, idx) in copy.steps"
-            :key="step.num"
-            class="step-card"
-            :style="{ '--delay': `${idx * 70}ms` }"
-          >
-            <span class="step-num">{{ step.num }}</span>
-            <div>
-              <h3>{{ step.title }}</h3>
-              <p>{{ step.desc }}</p>
-            </div>
-          </article>
-        </div>
+        <StepsShowcase
+          :lang="lang"
+          @open-dashboard="emit('open-dashboard')"
+          @use-template="emit('use-template', $event)"
+        />
       </div>
 
       <!-- Features -->
@@ -649,7 +628,6 @@ const featuredTemplates = [
   text-decoration: underline;
 }
 
-.steps-grid,
 .feature-grid,
 .template-grid {
   display: grid;
@@ -657,7 +635,6 @@ const featuredTemplates = [
   gap: 18px;
 }
 
-.step-card,
 .feature-card,
 .tpl-card {
   position: relative;
@@ -671,29 +648,10 @@ const featuredTemplates = [
   transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
 }
 
-.step-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 20px;
-}
-
-.step-num {
-  flex: 0 0 auto;
-  font-size: 13px;
-  font-weight: 800;
-  color: #6d28d9;
-  background: rgba(124, 58, 237, 0.1);
-  border: 1px solid rgba(124, 58, 237, 0.2);
-  padding: 6px 10px;
-  border-radius: 10px;
-}
-
 .feature-card {
   padding: 22px;
 }
 
-.step-card:hover,
 .feature-card:hover,
 .tpl-card:hover {
   transform: translateY(-5px);
@@ -714,7 +672,6 @@ const featuredTemplates = [
   margin-bottom: 14px;
 }
 
-.step-card h3,
 .feature-card h3,
 .tpl-body h3 {
   margin: 0 0 6px;
@@ -722,7 +679,6 @@ const featuredTemplates = [
   color: #0f172a;
 }
 
-.step-card p,
 .feature-card p {
   margin: 0;
   font-size: 13.5px;
@@ -776,7 +732,6 @@ const featuredTemplates = [
 /* Khmer Typography */
 .home-wrap.km-ui .hero-title,
 .home-wrap.km-ui .section-title,
-.home-wrap.km-ui .step-card h3,
 .home-wrap.km-ui .feature-card h3,
 .home-wrap.km-ui .tpl-body h3 {
   font-family: 'Khmer OS Muol Light', 'Kantumruy Pro', serif;
@@ -786,7 +741,6 @@ const featuredTemplates = [
 }
 
 .home-wrap.km-ui .hero-sub,
-.home-wrap.km-ui .step-card p,
 .home-wrap.km-ui .feature-card p,
 .home-wrap.km-ui .stat-box span {
   font-family: 'Khmer OS Battambang', 'Kantumruy Pro', sans-serif;
@@ -795,7 +749,6 @@ const featuredTemplates = [
 
 @media (max-width: 980px) {
   .hero-grid,
-  .steps-grid,
   .feature-grid,
   .template-grid {
     grid-template-columns: 1fr;
